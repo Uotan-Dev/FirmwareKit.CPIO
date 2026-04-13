@@ -92,7 +92,7 @@ archive.SaveAll(output, entries, ArchiveFormat.NewAscii);
 ## Package Metadata
 
 - Package Id: `FirmwareKit.CPIO`
-- License: LGPL v2.1
+- License: MIT
 - Symbols: `.snupkg` included
 
 ## License
