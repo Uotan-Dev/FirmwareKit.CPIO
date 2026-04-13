@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FirmwareKit.CPIO.Tests/FirmwareKit.CPIO.Tests.csproj" />
+  <Project Path="FirmwareKit.CPIO/FirmwareKit.CPIO.csproj" />
+  <Project Path="FirmwareKit.CPIO.Cli/FirmwareKit.CPIO.Cli.csproj" />
+</Solution>
