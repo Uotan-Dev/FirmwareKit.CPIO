@@ -6,8 +6,18 @@ using System.Text;
 
 namespace FirmwareKit.CPIO.Formats.Tar;
 
+/// <summary>
+/// Writes TAR-family archives from normalized archive entries.
+/// </summary>
 public sealed class TarArchiveWriter
 {
+    /// <summary>
+    /// Writes all provided entries to a TAR stream.
+    /// </summary>
+    /// <param name="stream">Destination archive stream.</param>
+    /// <param name="entries">Entries to write.</param>
+    /// <param name="format">Target archive format.</param>
+    /// <param name="options">Optional write options.</param>
     public void WriteAll(Stream stream, IEnumerable<ArchiveEntry> entries, ArchiveFormat format, WriteOptions? options = null)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(stream);
@@ -92,8 +102,18 @@ public sealed class TarArchiveWriter
 #else
 namespace FirmwareKit.CPIO.Formats.Tar;
 
+/// <summary>
+/// Writes TAR-family archives from normalized archive entries.
+/// </summary>
 public sealed class TarArchiveWriter
 {
+    /// <summary>
+    /// Writes all provided entries to a TAR stream.
+    /// </summary>
+    /// <param name="stream">Destination archive stream.</param>
+    /// <param name="entries">Entries to write.</param>
+    /// <param name="format">Target archive format.</param>
+    /// <param name="options">Optional write options.</param>
     public void WriteAll(Stream stream, IEnumerable<ArchiveEntry> entries, ArchiveFormat format, WriteOptions? options = null)
     {
         throw new NotSupportedException("TAR support requires .NET 7.0 or greater for this target framework.");

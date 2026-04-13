@@ -5,8 +5,18 @@ using System.Text;
 
 namespace FirmwareKit.CPIO.Formats.Cpio;
 
+/// <summary>
+/// Writes CPIO-family archive formats from normalized archive entries.
+/// </summary>
 public sealed class CpioArchiveWriter
 {
+    /// <summary>
+    /// Writes all provided entries to a CPIO stream in the selected format.
+    /// </summary>
+    /// <param name="stream">Destination archive stream.</param>
+    /// <param name="entries">Entries to write.</param>
+    /// <param name="format">Target CPIO format.</param>
+    /// <param name="options">Optional write behavior options.</param>
     public void WriteAll(Stream stream, IEnumerable<ArchiveEntry> entries, ArchiveFormat format, WriteOptions? options = null)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(stream);

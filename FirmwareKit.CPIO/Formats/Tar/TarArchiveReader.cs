@@ -6,13 +6,26 @@ using System.Text;
 
 namespace FirmwareKit.CPIO.Formats.Tar;
 
+/// <summary>
+/// Reads TAR-family archives into normalized archive entries.
+/// </summary>
 public sealed class TarArchiveReader
 {
+    /// <summary>
+    /// Reads all TAR entries from a stream into memory.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <returns>A list containing all archive entries.</returns>
     public IReadOnlyList<ArchiveEntry> ReadAll(Stream stream)
     {
         return ReadEntries(stream).ToList();
     }
 
+    /// <summary>
+    /// Reads TAR entries from a stream as a lazy sequence.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <returns>An enumerable that yields archive entries as they are read.</returns>
     public IEnumerable<ArchiveEntry> ReadEntries(Stream stream)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(stream);
@@ -63,6 +76,12 @@ public sealed class TarArchiveReader
         }
     }
 
+    /// <summary>
+    /// Asynchronously reads TAR entries from a stream.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="cancellationToken">Cancellation token for the asynchronous enumeration.</param>
+    /// <returns>An asynchronous sequence of archive entries.</returns>
     public async IAsyncEnumerable<ArchiveEntry> ReadEntriesAsync(
         Stream stream,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)
@@ -108,18 +127,37 @@ using System.Runtime.CompilerServices;
 
 namespace FirmwareKit.CPIO.Formats.Tar;
 
+/// <summary>
+/// Reads TAR-family archives into normalized archive entries.
+/// </summary>
 public sealed class TarArchiveReader
 {
+    /// <summary>
+    /// Reads all TAR entries from a stream into memory.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <returns>A list containing all archive entries.</returns>
     public IReadOnlyList<ArchiveEntry> ReadAll(Stream stream)
     {
         throw new NotSupportedException("TAR support requires .NET 7.0 or greater for this target framework.");
     }
 
+    /// <summary>
+    /// Reads TAR entries from a stream as a lazy sequence.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <returns>An enumerable that yields archive entries as they are read.</returns>
     public IEnumerable<ArchiveEntry> ReadEntries(Stream stream)
     {
         throw new NotSupportedException("TAR support requires .NET 7.0 or greater for this target framework.");
     }
 
+    /// <summary>
+    /// Asynchronously reads TAR entries from a stream.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="cancellationToken">Cancellation token for the asynchronous enumeration.</param>
+    /// <returns>An asynchronous sequence of archive entries.</returns>
     public async IAsyncEnumerable<ArchiveEntry> ReadEntriesAsync(
         Stream stream,
         [EnumeratorCancellation] CancellationToken cancellationToken = default)

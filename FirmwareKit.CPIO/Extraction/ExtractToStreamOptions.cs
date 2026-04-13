@@ -5,10 +5,19 @@ namespace FirmwareKit.CPIO.Extraction;
 /// </summary>
 public sealed class ExtractToStreamOptions
 {
+    /// <summary>
+    /// Include patterns used to select entries for output.
+    /// </summary>
     public IReadOnlyList<string> Patterns { get; init; } = Array.Empty<string>();
 
+    /// <summary>
+    /// Optional path to a pattern file containing one pattern per line.
+    /// </summary>
     public string? PatternFilePath { get; init; }
 
+    /// <summary>
+    /// Inverts pattern selection so non-matching entries are emitted.
+    /// </summary>
     public bool NonMatching { get; init; }
 
     /// <summary>
@@ -26,5 +35,8 @@ public sealed class ExtractToStreamOptions
     /// </summary>
     public bool NumericUidGid { get; init; } = true;
 
+    /// <summary>
+    /// Optional writer used for progress output.
+    /// </summary>
     public TextWriter? ProgressWriter { get; init; }
 }

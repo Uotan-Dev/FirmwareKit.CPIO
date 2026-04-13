@@ -22,16 +22,32 @@ public sealed class CpioArchive
     private readonly TarArchiveWriter _tarWriter = new();
     private readonly CpioExtractor _extractor;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CpioArchive"/> class.
+    /// </summary>
+    /// <param name="extractor">Optional extractor used by extraction-related APIs. When null, a default extractor is created.</param>
     public CpioArchive(CpioExtractor? extractor = null)
     {
         _extractor = extractor ?? new CpioExtractor();
     }
 
+    /// <summary>
+    /// Reads all entries from an archive stream into memory.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <returns>A list containing all archive entries.</returns>
     public IReadOnlyList<ArchiveEntry> ReadAll(Stream stream, ArchiveFormat? formatHint = null)
     {
         return ReadEntries(stream, formatHint).ToList();
     }
 
+    /// <summary>
+    /// Reads entries from an archive stream as a lazy sequence.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <returns>An enumerable that yields archive entries as they are read.</returns>
     public IEnumerable<ArchiveEntry> ReadEntries(Stream stream, ArchiveFormat? formatHint = null)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(stream);
@@ -48,6 +64,13 @@ public sealed class CpioArchive
         };
     }
 
+    /// <summary>
+    /// Asynchronously reads entries from an archive stream.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <param name="cancellationToken">Cancellation token for the asynchronous enumeration.</param>
+    /// <returns>An asynchronous sequence of archive entries.</returns>
     public async IAsyncEnumerable<ArchiveEntry> ReadEntriesAsync(
         Stream stream,
         ArchiveFormat? formatHint = null,
@@ -76,6 +99,13 @@ public sealed class CpioArchive
         }
     }
 
+    /// <summary>
+    /// Asynchronously reads all entries from an archive stream into memory.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <param name="cancellationToken">Cancellation token for the asynchronous operation.</param>
+    /// <returns>A task that completes with a list containing all archive entries.</returns>
     public async Task<IReadOnlyList<ArchiveEntry>> ReadAllAsync(
         Stream stream,
         ArchiveFormat? formatHint = null,
@@ -99,6 +129,13 @@ public sealed class CpioArchive
         return ReadEntries(stream, formatHint).Select(ToSummary).ToList();
     }
 
+    /// <summary>
+    /// Asynchronously returns lightweight archive entries suitable for listing and inspection.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <param name="cancellationToken">Cancellation token for the asynchronous enumeration.</param>
+    /// <returns>An asynchronous sequence of lightweight archive entry summaries.</returns>
     public async IAsyncEnumerable<ArchiveEntrySummary> ListEntriesAsync(
         Stream stream,
         ArchiveFormat? formatHint = null,
@@ -120,6 +157,13 @@ public sealed class CpioArchive
         }
     }
 
+    /// <summary>
+    /// Asynchronously validates the archive structure and, for CRC archives, verifies payload checksums.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <param name="cancellationToken">Cancellation token for the asynchronous operation.</param>
+    /// <returns>A task representing the verification operation.</returns>
     public async Task VerifyArchiveAsync(
         Stream stream,
         ArchiveFormat? formatHint = null,
@@ -130,12 +174,26 @@ public sealed class CpioArchive
         }
     }
 
+    /// <summary>
+    /// Extracts archive entries to a destination directory.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="destinationDirectory">Target directory path.</param>
+    /// <param name="options">Optional extraction behavior options.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
     public void ExtractToDirectory(Stream stream, string destinationDirectory, ExtractOptions? options = null, ArchiveFormat? formatHint = null)
     {
         var entries = ReadEntries(stream, formatHint);
         _extractor.ExtractToDirectory(entries, destinationDirectory, options);
     }
 
+    /// <summary>
+    /// Reads all archive entries using configured buffered I/O options.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <param name="ioOptions">Buffered I/O settings.</param>
+    /// <returns>A list containing all archive entries.</returns>
     public IReadOnlyList<ArchiveEntry> ReadAllWithIoOptions(Stream stream, ArchiveFormat? formatHint, ArchiveIoOptions ioOptions)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(ioOptions);
@@ -143,6 +201,14 @@ public sealed class CpioArchive
         return ReadAll(buffered, formatHint);
     }
 
+    /// <summary>
+    /// Saves all entries to an archive stream using configured buffered I/O options.
+    /// </summary>
+    /// <param name="stream">Destination archive stream.</param>
+    /// <param name="entries">Entries to write.</param>
+    /// <param name="format">Archive format to write.</param>
+    /// <param name="options">Optional write behavior options.</param>
+    /// <param name="ioOptions">Buffered I/O settings.</param>
     public void SaveAllWithIoOptions(
         Stream stream,
         IEnumerable<ArchiveEntry> entries,
@@ -157,6 +223,14 @@ public sealed class CpioArchive
         PadToBlockBoundary(stream, ioOptions);
     }
 
+    /// <summary>
+    /// Extracts archive entries to a destination directory using configured buffered I/O options.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="destinationDirectory">Target directory path.</param>
+    /// <param name="options">Optional extraction behavior options.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <param name="ioOptions">Buffered I/O settings.</param>
     public void ExtractToDirectoryWithIoOptions(
         Stream stream,
         string destinationDirectory,
@@ -169,6 +243,12 @@ public sealed class CpioArchive
         ExtractToDirectory(buffered, destinationDirectory, options, formatHint);
     }
 
+    /// <summary>
+    /// Opens an archive stream from a caller-provided factory and reads all entries.
+    /// </summary>
+    /// <param name="openArchiveStream">Factory that opens the archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <returns>A list containing all archive entries.</returns>
     public IReadOnlyList<ArchiveEntry> ReadAllFromProvider(Func<Stream> openArchiveStream, ArchiveFormat? formatHint = null)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(openArchiveStream);
@@ -176,6 +256,14 @@ public sealed class CpioArchive
         return ReadAll(stream, formatHint);
     }
 
+    /// <summary>
+    /// Opens an archive from a local or remote location and reads all entries.
+    /// </summary>
+    /// <param name="archiveLocation">Archive location string, such as a local path or host-based location.</param>
+    /// <param name="access">Requested file access mode.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <param name="locationOptions">Optional location handling options.</param>
+    /// <returns>A list containing all archive entries.</returns>
     public IReadOnlyList<ArchiveEntry> ReadAllFromLocation(
         string archiveLocation,
         FileAccess access = FileAccess.Read,
@@ -186,6 +274,13 @@ public sealed class CpioArchive
         return ReadAll(stream, formatHint);
     }
 
+    /// <summary>
+    /// Reads all entries from a multi-volume archive stream sequence.
+    /// </summary>
+    /// <param name="volumes">Ordered sequence of volume streams.</param>
+    /// <param name="format">Archive format to parse.</param>
+    /// <param name="onVolumeChanged">Optional callback invoked when the active volume index changes.</param>
+    /// <returns>A list containing all archive entries.</returns>
     public IReadOnlyList<ArchiveEntry> ReadAllFromVolumes(
         IEnumerable<Stream> volumes,
         ArchiveFormat format,
@@ -196,6 +291,15 @@ public sealed class CpioArchive
         return ReadAll(concatenated, format);
     }
 
+    /// <summary>
+    /// Writes entries to a multi-volume archive, splitting output by the configured maximum volume size.
+    /// </summary>
+    /// <param name="entries">Entries to write.</param>
+    /// <param name="format">Archive format to write.</param>
+    /// <param name="openVolume">Factory that opens each destination volume stream by index.</param>
+    /// <param name="maxVolumeSizeBytes">Maximum size of each volume in bytes.</param>
+    /// <param name="options">Optional write behavior options.</param>
+    /// <param name="onVolumeCompleted">Optional callback invoked when a volume is completed.</param>
     public void SaveAllMultiVolume(
         IEnumerable<ArchiveEntry> entries,
         ArchiveFormat format,
@@ -253,11 +357,25 @@ public sealed class CpioArchive
         SaveAllWithIoOptions(archiveStream, entries, format, writeOptions, ioOptions);
     }
 
+    /// <summary>
+    /// Returns detailed list lines for entries, similar to verbose list output in archive tools.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
+    /// <returns>A list of formatted detail lines for each entry.</returns>
     public IReadOnlyList<string> ListEntriesDetailed(Stream stream, ArchiveFormat? formatHint = null)
     {
         return ReadEntries(stream, formatHint).Select(FormatDetailedListLine).ToList();
     }
 
+    /// <summary>
+    /// Extracts matched regular-file payloads to an output stream using pattern-based filtering.
+    /// </summary>
+    /// <param name="archiveStream">Source archive stream.</param>
+    /// <param name="outputStream">Destination payload stream.</param>
+    /// <param name="patterns">Optional include patterns.</param>
+    /// <param name="nonMatching">When true, writes entries that do not match the provided patterns.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
     public void ExtractToStream(
         Stream archiveStream,
         Stream outputStream,
@@ -276,6 +394,13 @@ public sealed class CpioArchive
             formatHint);
     }
 
+    /// <summary>
+    /// Extracts matched regular-file payloads to an output stream using extraction-to-stream options.
+    /// </summary>
+    /// <param name="archiveStream">Source archive stream.</param>
+    /// <param name="outputStream">Destination payload stream.</param>
+    /// <param name="options">Extraction-to-stream options, including filtering and progress output.</param>
+    /// <param name="formatHint">Optional format hint used to skip format auto-detection.</param>
     public void ExtractToStream(
         Stream archiveStream,
         Stream outputStream,
@@ -325,6 +450,13 @@ public sealed class CpioArchive
         _extractor.ExtractToDirectory(entries, destinationDirectory, options);
     }
 
+    /// <summary>
+    /// Writes all entries to an archive stream.
+    /// </summary>
+    /// <param name="stream">Destination archive stream.</param>
+    /// <param name="entries">Entries to write.</param>
+    /// <param name="format">Archive format to write.</param>
+    /// <param name="options">Optional write behavior options.</param>
     public void SaveAll(Stream stream, IEnumerable<ArchiveEntry> entries, ArchiveFormat format, WriteOptions? options = null)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(stream);
@@ -378,6 +510,11 @@ public sealed class CpioArchive
         }
     }
 
+    /// <summary>
+    /// Detects the archive format by probing header bytes from a seekable stream.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <returns>The detected archive format.</returns>
     public ArchiveFormat DetectFormat(Stream stream)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(stream);

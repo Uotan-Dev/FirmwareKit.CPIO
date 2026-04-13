@@ -20,6 +20,10 @@ public sealed class ArchiveIoOptions
     /// </summary>
     public bool PadToBlockBoundary { get; init; }
 
+    /// <summary>
+    /// Gets the effective buffer size in bytes derived from block-size settings.
+    /// </summary>
+    /// <returns>The effective buffer size, always greater than or equal to 1.</returns>
     public int GetBufferSize()
     {
         var candidate = BlockSize512.HasValue

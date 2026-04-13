@@ -4,13 +4,28 @@ using System.Text;
 
 namespace FirmwareKit.CPIO.Formats.Cpio;
 
+/// <summary>
+/// Reads CPIO-family archive formats into normalized archive entries.
+/// </summary>
 public sealed class CpioArchiveReader
 {
+    /// <summary>
+    /// Reads all archive entries from a stream into memory.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format detection.</param>
+    /// <returns>A list containing all archive entries.</returns>
     public IReadOnlyList<ArchiveEntry> ReadAll(Stream stream, ArchiveFormat? formatHint = null)
     {
         return ReadEntries(stream, formatHint).ToList();
     }
 
+    /// <summary>
+    /// Reads archive entries from a stream as a lazy sequence.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format detection.</param>
+    /// <returns>An enumerable that yields archive entries as they are parsed.</returns>
     public IEnumerable<ArchiveEntry> ReadEntries(Stream stream, ArchiveFormat? formatHint = null)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(stream);
@@ -53,6 +68,13 @@ public sealed class CpioArchiveReader
         }
     }
 
+    /// <summary>
+    /// Asynchronously reads archive entries from a stream.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <param name="formatHint">Optional format hint used to skip format detection.</param>
+    /// <param name="cancellationToken">Cancellation token for the asynchronous enumeration.</param>
+    /// <returns>An asynchronous sequence of archive entries.</returns>
     public async IAsyncEnumerable<ArchiveEntry> ReadEntriesAsync(
         Stream stream,
         ArchiveFormat? formatHint = null,
@@ -66,6 +88,11 @@ public sealed class CpioArchiveReader
         }
     }
 
+    /// <summary>
+    /// Detects the CPIO format by probing stream header bytes.
+    /// </summary>
+    /// <param name="stream">Source archive stream.</param>
+    /// <returns>The detected archive format.</returns>
     public ArchiveFormat DetectFormat(Stream stream)
     {
         if (!stream.CanSeek)

@@ -4,15 +4,28 @@ using FirmwareKit.CPIO.Platform;
 
 namespace FirmwareKit.CPIO.Extraction;
 
+/// <summary>
+/// Extracts archive entries to a destination directory on the local filesystem.
+/// </summary>
 public sealed class CpioExtractor
 {
     private readonly IPlatformFileSystem _platformFileSystem;
 
+    /// <summary>
+    /// Initializes a new instance of the <see cref="CpioExtractor"/> class.
+    /// </summary>
+    /// <param name="platformFileSystem">Optional platform filesystem abstraction. When null, a runtime-specific implementation is used.</param>
     public CpioExtractor(IPlatformFileSystem? platformFileSystem = null)
     {
         _platformFileSystem = platformFileSystem ?? PlatformFileSystem.Create();
     }
 
+    /// <summary>
+    /// Extracts archive entries to a destination directory.
+    /// </summary>
+    /// <param name="entries">Archive entries to extract.</param>
+    /// <param name="destinationDirectory">Target directory path.</param>
+    /// <param name="options">Optional extraction behavior options.</param>
     public void ExtractToDirectory(IEnumerable<ArchiveEntry> entries, string destinationDirectory, ExtractOptions? options = null)
     {
         FirmwareKit.CPIO.Internal.Guard.ThrowIfNull(entries);

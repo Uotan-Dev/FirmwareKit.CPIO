@@ -5,6 +5,9 @@ namespace FirmwareKit.CPIO.Extraction;
 /// </summary>
 public sealed class ExtractOptions
 {
+    /// <summary>
+    /// Overwrites existing destination files when true.
+    /// </summary>
     public bool Overwrite { get; init; } = true;
 
     /// <summary>
@@ -24,6 +27,9 @@ public sealed class ExtractOptions
     /// </summary>
     public DataSwapMode DataSwapMode { get; init; } = DataSwapMode.None;
 
+    /// <summary>
+    /// Restores last modification timestamps on extracted file system nodes.
+    /// </summary>
     public bool RestoreModificationTime { get; init; } = true;
 
     /// <summary>
@@ -86,5 +92,8 @@ public sealed class ExtractOptions
     /// </summary>
     public bool StrictPlatformCompatibility { get; init; }
 
+    /// <summary>
+    /// Resolves hardlinks by inode only, ignoring device numbers.
+    /// </summary>
     public bool DeviceIndependentHardlinks { get; init; }
 }
